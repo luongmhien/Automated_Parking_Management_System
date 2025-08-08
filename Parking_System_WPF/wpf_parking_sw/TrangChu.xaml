@@ -1,0 +1,198 @@
+﻿<Window x:Class="wpf_parking_sw.TrangChu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpf_parking_sw"
+        mc:Ignorable="d"
+        Title="Phần Mềm Quản Lý Giữ Xe" Height="500" Width="850"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="ShadowEffect" 
+                         Color="#40000000" 
+                         Direction="270" 
+                         ShadowDepth="10" 
+                         BlurRadius="20" 
+                         Opacity="0.3"/>
+    </Window.Resources>
+
+    <Border Background="#F3F4F6" 
+            CornerRadius="30" 
+            Margin="30" 
+            Effect="{StaticResource ShadowEffect}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tiêu đề -->
+            <Border Background="#1E3A8A" 
+                    CornerRadius="30,30,0,0">
+                <TextBlock Text="CHÀO MỪNG ĐẾN VỚI PHẦN MỀM QUẢN LÝ GIỮ XE" 
+                          FontSize="28" 
+                          FontWeight="SemiBold" 
+                          Foreground="White" 
+                          FontFamily="Segoe UI"
+                          HorizontalAlignment="Center" 
+                          VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Nội dung chính -->
+            <Grid Grid.Row="1">
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center">
+
+                    <!-- Nút Máy Giữ Xe -->
+                    <Button x:Name="btnMayGiuXe" 
+                            Width="250" 
+                            Height="150" 
+                            Margin="20"
+                            Background="#10B981" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Cursor="Hand"
+                            Click="btnMayGiuXe_Click">
+                        <StackPanel>
+                            <TextBlock Text="MÁY GIỮ XE" 
+                                      FontSize="20" 
+                                      FontWeight="SemiBold" 
+                                      FontFamily="Segoe UI"
+                                      Foreground="White"
+                                      HorizontalAlignment="Center"/>
+                            <TextBlock Text="Quản lý xe ra/vào" 
+                                      FontSize="14" 
+                                      FontFamily="Segoe UI"
+                                      Foreground="White"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,10,0,0"/>
+                        </StackPanel>
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    CornerRadius="12"
+                                                    Effect="{StaticResource ShadowEffect}">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#05C190"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#04AC80"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <!-- Nút Máy Quản Lý -->
+                    <Button x:Name="btnMayQuanLy" 
+                            Width="250" 
+                            Height="150" 
+                            Margin="20"
+                            Background="#3B82F6" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Cursor="Hand"
+                            Click="btnMayQuanLy_Click">
+                        <StackPanel>
+                            <TextBlock Text="MÁY QUẢN LÝ" 
+                                      FontSize="20" 
+                                      FontWeight="SemiBold" 
+                                      FontFamily="Segoe UI"
+                                      Foreground="White"
+                                      HorizontalAlignment="Center"/>
+                            <TextBlock Text="Quản lý hệ thống" 
+                                      FontSize="14" 
+                                      FontFamily="Segoe UI"
+                                      Foreground="White"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,10,0,0"/>
+                        </StackPanel>
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    CornerRadius="12"
+                                                    Effect="{StaticResource ShadowEffect}">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#D93E62"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#C33556"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+
+                <!-- Nút Thoát -->
+                <Button Width="50" 
+                        Height="50" 
+                        HorizontalAlignment="Right" 
+                        VerticalAlignment="Bottom" 
+                        Margin="0,0,25,25"
+                        Background="#6B7280" 
+                        BorderThickness="0" 
+                        Cursor="Hand"
+                        Click="ExitButton_Click">
+                    <Button.Content>
+                        <Path Data="M6,6 L14,14 M14,6 L6,14" 
+                              Stroke="White" 
+                              StrokeThickness="2.5"
+                              Width="20"
+                              Height="20"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                    </Button.Content>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="20"
+                                                Effect="{StaticResource ShadowEffect}">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#5F6673"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#535965"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

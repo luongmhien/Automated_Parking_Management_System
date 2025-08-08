@@ -1,0 +1,76 @@
+﻿<Page x:Class="wpf_parking_sw.ThongKe_Pg"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:wpf_parking_sw"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Trang Thống Kê">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Date Picker -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Chọn ngày:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <DatePicker x:Name="DatePicker" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+        </StackPanel>
+
+        <!-- Monthly Tickets Column -->
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="Thẻ Tháng" Margin="0,0,5,0">
+            <StackPanel>
+                <!-- Summary Statistics -->
+                <StackPanel Margin="5">
+                    <TextBlock x:Name="MonthlyDailyCount" Text="Số lượng đăng ký hàng ngày: 0"/>
+                    <TextBlock x:Name="MonthlyDailyRevenue" Text="Doanh thu hàng ngày: 0 VND"/>
+                    <TextBlock x:Name="MonthlyMonthlyCount" Text="Số lượng đăng ký hàng tháng: 0"/>
+                    <TextBlock x:Name="MonthlyMonthlyRevenue" Text="Doanh thu hàng tháng: 0 VND"/>
+                    <TextBlock x:Name="MonthlyYearlyCount" Text="Số lượng đăng ký hàng năm: 0"/>
+                    <TextBlock x:Name="MonthlyYearlyRevenue" Text="Doanh thu hàng năm: 0 VND"/>
+                </StackPanel>
+                <!-- Monthly Tickets DataGrid -->
+                <DataGrid x:Name="MonthlyTicketsGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="5" Height="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Biển số" Binding="{Binding LicensePlate}"/>
+                        <DataGridTextColumn Header="Tên chủ xe" Binding="{Binding OwnerName}"/>
+                        <DataGridTextColumn Header="Thời gian vào" Binding="{Binding EntryTime, StringFormat='yyyy-MM-dd HH:mm:ss'}"/>
+                        <DataGridTextColumn Header="Thời gian ra" Binding="{Binding ExitTime, StringFormat='yyyy-MM-dd HH:mm:ss'}"/>
+                        <DataGridTextColumn Header="Ngày kích hoạt" Binding="{Binding ActivationDate, StringFormat='yyyy-MM-dd'}"/>
+                        <DataGridTextColumn Header="Ngày hết hạn" Binding="{Binding ExpirationDate, StringFormat='yyyy-MM-dd'}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Daily Tickets Column -->
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="Thẻ Ngày" Margin="5,0,0,0">
+            <StackPanel>
+                <!-- Summary Statistics -->
+                <StackPanel Margin="5">
+                    <TextBlock x:Name="DailyDailyCount" Text="Số xe hàng ngày: 0"/>
+                    <TextBlock x:Name="DailyDailyRevenue" Text="Doanh thu hàng ngày: 0 VND"/>
+                    <TextBlock x:Name="DailyMonthlyCount" Text="Số xe hàng tháng: 0"/>
+                    <TextBlock x:Name="DailyMonthlyRevenue" Text="Doanh thu hàng tháng: 0 VND"/>
+                    <TextBlock x:Name="DailyYearlyCount" Text="Số xe hàng năm: 0"/>
+                    <TextBlock x:Name="DailyYearlyRevenue" Text="Doanh thu hàng năm: 0 VND"/>
+                </StackPanel>
+                <!-- Daily Tickets DataGrid -->
+                <DataGrid x:Name="DailyTicketsGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="5" Height="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Biển số" Binding="{Binding LicensePlate}"/>
+                        <DataGridTextColumn Header="Thời gian vào" Binding="{Binding EntryTime, StringFormat='yyyy-MM-dd HH:mm:ss'}"/>
+                        <DataGridTextColumn Header="Thời gian ra" Binding="{Binding ExitTime, StringFormat='yyyy-MM-dd HH:mm:ss'}"/>
+                        <DataGridTextColumn Header="Phí (VND)" Binding="{Binding Fee}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Page>
